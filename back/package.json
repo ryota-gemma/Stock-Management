@@ -1,0 +1,32 @@
+{
+  "name": "stock-management",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "build": "cd .. && cd front && npm install && npm run build && rm -rf ../back/public && cp -r dist ../back/public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ryota-gemma/Stock-Management.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ryota-gemma/Stock-Management/issues"
+  },
+  "homepage": "https://github.com/ryota-gemma/Stock-Management#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "knex": "^3.3.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
