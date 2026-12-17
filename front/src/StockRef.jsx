@@ -5,7 +5,7 @@ export function StockRef({ stocks, onStockDelete }) {
   return (
     <div>
       <Heading as="h3">冷蔵庫</Heading>
-      <Image src="./src/img/Ref.webp" alt="冷蔵庫" width="75%"></Image>
+      <Image src="../public/img/Ref.webp" alt="冷蔵庫" width="75%"></Image>
       {refArray.map((stock) => {
         return (
           <div key={stock.id}>

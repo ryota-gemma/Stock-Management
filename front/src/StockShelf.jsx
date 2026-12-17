@@ -5,7 +5,7 @@ export function StockShelf({ stocks, onStockDelete }) {
   return (
     <div>
       <Heading as="h3">食品棚</Heading>
-      <Image src="./src/img/Shelf.webp" alt="食品棚" width="75%"></Image>
+      <Image src="../public/img/Shelf.webp" alt="食品棚" width="75%"></Image>
       {shelfArray.map((stock) => {
         return (
           <div key={stock.id}>
