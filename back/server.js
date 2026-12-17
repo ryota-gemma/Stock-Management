@@ -2,7 +2,10 @@ const path = require("path");
 const express = require("express");
 const app = express();
 const knexConfig = require("./knexfile");
-const knex = require("knex")(knexConfig.development);
+const knex = require("knex");
+
+const environment = process.env.NODE_ENV || "development";
+const db = knex(knexConfig[environment]);
 const PORT = process.env.PORT || 3005;
 
 app.use(express.static(path.join(__dirname, "/public")));
