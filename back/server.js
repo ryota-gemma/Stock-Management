@@ -14,7 +14,7 @@ app.use(express.json());
 
 app.get("/stocks", async (req, res) => {
   try {
-    const stocks = await knex("stocks").select("*");
+    const stocks = await db("stocks").select("*");
     // console.log(stocks);
 
     res.status(200).send(stocks);
@@ -36,7 +36,7 @@ app.post("/stocks", async (req, res) => {
   };
 
   try {
-    const [insertObj] = await knex("stocks").insert(insertData).returning("*");
+    const [insertObj] = await db("stocks").insert(insertData).returning("*");
     res.status(201).json(insertObj);
   } catch (err) {
     res.status(500).json({ error: "追加失敗🥲" });
@@ -46,7 +46,7 @@ app.post("/stocks", async (req, res) => {
 app.delete("/stocks/:id", async (req, res) => {
   const id = Number(req.params.id);
   try {
-    await knex("stocks").where("id", id).delete();
+    await db("stocks").where("id", id).delete();
     res.status(200).json({ message: "削除しました！" });
   } catch (err) {
     res.status(500).json({ message: "削除失敗😔" });
