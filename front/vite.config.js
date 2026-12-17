@@ -7,9 +7,9 @@ export default defineConfig({
   resolve: {
     jsconfigParhs: true,
   },
-  alias: {
-    "@": Path2D.resolve(__dirname, "./src"),
-  },
+  // alias: {
+  //   "@": Path2D.resolve(__dirname, "./src"),
+  // },
   server: {
     proxy: {
       "/stocks": {
