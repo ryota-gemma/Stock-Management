@@ -1,14 +1,19 @@
-import "./App.css";
 import { useEffect, useState } from "react";
 import { StockShelf } from "./StockShelf";
 import { StockRef } from "./StockRef";
+import { InputProduct } from "./InputProduct";
+import { Heading, Flex } from "@chakra-ui/react";
+import "./App.css";
 
 function App() {
   console.log("App");
   const [stocks, setStocks] = useState([]);
 
+  // GET 在庫を表示
   useEffect(() => {
-    fetch("/stocks")
+    fetch("/stocks", {
+      method: "GET",
+    })
       .then((res) => res.json())
       .then((data) => setStocks(data))
       .catch((err) => {
@@ -16,11 +21,33 @@ function App() {
       });
   }, []);
 
+  const handleAddStock = (newStock) => {
+    setStocks((prevStocks) => [...prevStocks, newStock]);
+  };
+
+  // DELETE 在庫から削除
+  const handleDeleteStock = (deleteId) => {
+    fetch(`/stocks/${deleteId}`, {
+      method: "DELETE",
+    })
+      .then((res) => res.json())
+      .then((result) => {
+        setStocks((prevStocks) =>
+          prevStocks.filter((stock) => stock.id !== deleteId),
+        );
+      });
+  };
+
   return (
-    <div className="stock__app">
-      <h1>在庫管理アプリ</h1>
-      <StockShelf stocks={stocks} />
-      <StockRef stocks={stocks} />
+    <div className="app">
+      <Heading as="h1" bgColor="orange">
+        在庫管理アプリ
+      </Heading>
+      <Flex>
+        <InputProduct onStockAdd={handleAddStock} />
+        <StockShelf stocks={stocks} onStockDelete={handleDeleteStock} />
+        <StockRef stocks={stocks} onStockDelete={handleDeleteStock} />
+      </Flex>
     </div>
   );
 }
