@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { StockShelf } from "./StockShelf";
 import { StockRef } from "./StockRef";
 import { InputProduct } from "./InputProduct";
-import { Heading, Flex } from "@chakra-ui/react";
+import { Heading, Flex, Box } from "@chakra-ui/react";
 import "./App.css";
 
 function App() {
@@ -39,16 +39,16 @@ function App() {
   };
 
   return (
-    <div className="app">
-      <Heading as="h1" bgColor="orange">
+    <Box className="app">
+      <Heading as="h1" className="app__header">
         在庫管理アプリ
       </Heading>
-      <Flex>
+      <Flex className="app__flex">
         <InputProduct onStockAdd={handleAddStock} />
         <StockShelf stocks={stocks} onStockDelete={handleDeleteStock} />
         <StockRef stocks={stocks} onStockDelete={handleDeleteStock} />
       </Flex>
-    </div>
+    </Box>
   );
 }
 

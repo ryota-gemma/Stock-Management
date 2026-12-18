@@ -43,13 +43,17 @@ export function InputProduct({ onStockAdd }) {
   };
 
   return (
-    <form onSubmit={handleAddButton}>
-      <Heading as="h3">新規追加</Heading>
-      <ProductNameInput product={product} setProduct={setProduct} />
-      <PlaceNameInput place={place} setPlace={setPlace} />
-      <AmountNameInput amount={amount} setAmount={setAmount} />
-      <DeadlineDayInput deadline={deadline} setDeadline={setDeadline} />
-      <Button bgColor="orange" type="submit">
+    <form className="input__product" onSubmit={handleAddButton}>
+      <Heading as="h3" className="input__header">
+        新規追加
+      </Heading>
+      <div className="input__content">
+        <ProductNameInput product={product} setProduct={setProduct} />
+        <PlaceNameInput place={place} setPlace={setPlace} />
+        <AmountNameInput amount={amount} setAmount={setAmount} />
+        <DeadlineDayInput deadline={deadline} setDeadline={setDeadline} />
+      </div>
+      <Button className="input__button" type="submit">
         在庫に追加
       </Button>
     </form>

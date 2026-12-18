@@ -1,4 +1,69 @@
-.app {
+* {
   font-family:
-    "fantasy", "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
+    "Hiragino Maru Gothic ProN", "Hiragino Maru Gothic Pro", "BIZ UDGothic",
+    "Yu Gothic", "Meiryo", sans-serif !important;
+}
+
+.app {
+  background-color: #fffaf0;
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+.app__header {
+  background-color: #ed8936;
+  color: white;
+  padding: 16px 0;
+  margin-bottom: 24px;
+  text-align: center;
+  font-size: 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  font-weight: bold;
+}
+
+.app__flex {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  gap: 32px;
+}
+
+.input__product {
+  background-color: white;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #feebc8;
+  width: 320px;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+.input__header {
+  font-size: 1.2rem;
+  color: #dd6b20;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.input__content {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding-left: 5px;
+  gap: 16px;
+}
+
+.input__button {
+  background-color: #ed8936;
+  color: white;
+  width: 100%;
+  margin-top: 24px;
+  border-radius: 10px;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.input__button:hover {
+  background-color: #dd6b20;
 }
