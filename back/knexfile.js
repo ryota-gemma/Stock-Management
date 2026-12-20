@@ -19,10 +19,15 @@ module.exports = {
   // 本番環境
   production: {
     client: "pg",
-    connection: {
-      connectionString: process.env.DATABASE_URL,
-      ssl: { rejectUnauthorized: false },
-    },
+    connection: process.env.DATABASE_URL
+      ? {
+          connectionString: process.env.DATABASE_URL,
+          ssl: { rejectUnauthorized: false },
+        }
+      : {
+          user: process.env.DB_USER || "user",
+          database: process.env.DB_NAME || "stock",
+        },
     migrations: {
       directory: "./data/migrations",
     },

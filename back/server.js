@@ -9,14 +9,12 @@ const db = knex(knexConfig[environment]);
 const PORT = process.env.PORT || 3005;
 
 app.use(express.static(path.join(__dirname, "/public")));
-
 app.use(express.json());
 
 app.get("/stocks", async (req, res) => {
   try {
     const stocks = await db("stocks").select("*");
     // console.log(stocks);
-
     res.status(200).send(stocks);
   } catch (err) {
     res.status(500).send("エラー発生");
