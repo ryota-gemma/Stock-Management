@@ -27,7 +27,7 @@ exports.seed = async function (knex) {
       product: "牛乳",
       place: "refrigerator",
       amount: "1L",
-      deadline: "2026/12/22",
+      deadline: "2027/1/2",
       image_url: null,
     },
     {
@@ -35,7 +35,7 @@ exports.seed = async function (knex) {
       product: "バター",
       place: "refrigerator",
       amount: "200g",
-      deadline: "2026/12/22",
+      deadline: "2026/12/29",
       image_url: null,
     },
     {
@@ -44,6 +44,30 @@ exports.seed = async function (knex) {
       place: "shelf",
       amount: "450g",
       deadline: "2026/12/27",
+      image_url: null,
+    },
+    {
+      id: 6,
+      product: "ホットケーキミックス",
+      place: "shelf",
+      amount: "600g",
+      deadline: "2027/2/10",
+      image_url: null,
+    },
+    {
+      id: 7,
+      product: "大根",
+      place: "refrigerator",
+      amount: "0.5本",
+      deadline: "2026/12/22",
+      image_url: null,
+    },
+    {
+      id: 8,
+      product: "パン粉",
+      place: "shelf",
+      amount: "200g",
+      deadline: "2027/1/20",
       image_url: null,
     },
   ]);
